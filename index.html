@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track — Job Application Board</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="mark">T</span>
+      <div>
+        <h1>Track</h1>
+        <p class="sub">Every application in one board, so nothing goes quiet.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="export" class="ghost" type="button">Export CSV</button>
+      <button id="clear" class="ghost" type="button">Clear board</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Add an application</h2>
+    <form id="app-form" class="grid">
+      <label class="field">
+        <span>Company</span>
+        <input id="company" type="text" placeholder="Vodafone" maxlength="40" required>
+      </label>
+      <label class="field">
+        <span>Role</span>
+        <input id="role" type="text" placeholder="Frontend Developer" maxlength="60" required>
+      </label>
+      <label class="field">
+        <span>Applied on</span>
+        <input id="applied" type="date" required>
+      </label>
+      <label class="field">
+        <span>Link (optional)</span>
+        <input id="link" type="url" placeholder="https://">
+      </label>
+      <button class="primary" type="submit">Add to board</button>
+    </form>
+    <p id="form-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="board" id="board"></section>
+
+  <p id="empty" class="empty">Nothing on the board yet. Add your first application above.</p>
+</main>
+
+<footer class="wrap"><p>Everything stays in this browser. Nothing is uploaded.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
