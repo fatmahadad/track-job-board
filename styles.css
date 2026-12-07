@@ -1,0 +1,83 @@
+:root {
+  --ink: #1a2230;
+  --muted: #64748b;
+  --line: #e3e9f1;
+  --bg: #f5f7fa;
+  --card: #fff;
+  --accent: #7c3aed;
+  --applied: #2563eb;
+  --interview: #d97706;
+  --offer: #059669;
+  --rejected: #94a3b8;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.85rem; }
+.mark { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
+h1 { font-size: 1.2rem; margin: 0; }
+.sub { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.ghost { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.8rem; font: inherit; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
+.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+main { padding-block: 1.6rem 1rem; display: grid; gap: 1.2rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+h2 { font-size: 1rem; margin: 0 0 1rem; }
+
+input { font: inherit; font-size: 0.92rem; color: var(--ink); padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 9px; background: #fff; width: 100%; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr 1.2fr; gap: 0.7rem; align-items: end; }
+.field { display: grid; gap: 0.25rem; font-size: 0.78rem; color: var(--muted); }
+.grid .primary { grid-column: 1 / -1; justify-self: start; }
+
+.primary { border: 0; border-radius: 10px; background: var(--accent); color: #fff; padding: 0.55rem 1.2rem; font: inherit; font-weight: 600; cursor: pointer; }
+.primary:hover { background: #6d28d9; }
+
+.error { margin: 0.9rem 0 0; padding: 0.55rem 0.8rem; border-radius: 10px; background: #f3e8ff; color: #6d28d9; font-size: 0.86rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.7rem; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.8rem; }
+.stat .label { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat .value { font-size: 1.3rem; font-weight: 700; }
+
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; align-items: start; }
+.column { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem; min-height: 140px; }
+.column h3 { margin: 0 0 0.7rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.column h3 .count { color: var(--muted); font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 0.35rem; }
+
+.item { border: 1px solid var(--line); border-radius: 11px; padding: 0.6rem 0.7rem; margin-bottom: 0.6rem; font-size: 0.88rem; }
+.item .company { font-weight: 700; }
+.item .role { color: var(--muted); font-size: 0.82rem; display: block; }
+.item .date { color: var(--muted); font-size: 0.75rem; display: block; margin-top: 0.2rem; }
+.item .row { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.item button, .item a { font: inherit; font-size: 0.75rem; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 8px; padding: 0.2rem 0.5rem; cursor: pointer; text-decoration: none; }
+.item button:hover, .item a:hover { border-color: var(--accent); color: var(--accent); }
+
+.empty { text-align: center; color: var(--muted); font-size: 0.9rem; }
+footer { color: var(--muted); font-size: 0.8rem; padding-block: 0.5rem 2.5rem; }
+footer p { margin: 0; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .board { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .grid, .board { grid-template-columns: 1fr; }
+}
